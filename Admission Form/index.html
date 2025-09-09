@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>B.Tech Admission Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 20px;
+    }
+    h2, h3 {
+      color: #333;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 600px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      color: #555;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1e4fb7;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    th {
+      background: #2563eb;
+      color: #fff;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    
+  </style>
+</head>
+<body>
+
+<h2 style="text-align: center;">B.Tech Admission Form</h2>
+<form id="admissionForm">
+  <label>Full Name:</label>
+  <input type="text" id="fullname" required>
+
+  <label>Father's Full Name:</label>
+  <input type="text" id="fathername" required>
+
+  <label>Mother's Full Name:</label>
+  <input type="text" id="mothername" required>
+
+  <label>Intermediate GPA:</label>
+  <input type="text" id="intergpa" required>
+
+  <label>10th Class GPA:</label>
+  <input type="text" id="tenthgpa" required>
+
+  <label>EAMCET Rank:</label>
+  <input type="number" id="eamcetrank">
+
+  <label>Course of Interest:</label>
+  <select id="course" required>
+    <option value="">Select</option>
+    <option value="B.Tech">B.Tech</option>
+    <option value="M.Tech">M.Tech</option>
+  </select>
+
+  <label>Preferred Branch:</label>
+  <select id="branch" required>
+    <option value="">Select</option>
+    <option value="CSE">Computer Science</option>
+    <option value="ECE">Electronics</option>
+    <option value="EEE">Electrical</option>
+    <option value="ME">Mechanical</option>
+    <option value="CE">Civil</option>
+    <option value="IT">Information Technology</option>
+  </select>
+
+  <button type="button" onclick="saveData()">Submit</button>
+</form>
+
+<h3>Submitted Data</h3>
+<table id="dataTable">
+  <tr>
+    <th>Full Name</th>
+    <th>Father</th>
+    <th>Mother</th>
+    <th>12th GPA</th>
+    <th>10th GPA</th>
+    <th>Rank</th>
+    <th>Course</th>
+    <th>Branch</th>
+  </tr>
+</table>
+
+<script>
+function saveData() {
+  var fullname = document.getElementById('fullname').value;
+  var father = document.getElementById('fathername').value;
+  var mother = document.getElementById('mothername').value;
+  var inter = document.getElementById('intergpa').value;
+  var tenth = document.getElementById('tenthgpa').value;
+  var rank = document.getElementById('eamcetrank').value;
+  var course = document.getElementById('course').value;
+  var branch = document.getElementById('branch').value;
+
+  if(fullname=="" || father=="" || mother=="" || inter=="" || tenth=="" || course=="" || branch==""){
+    alert("Please fill all required fields");
+    return;
+  }
+
+  var table = document.getElementById('dataTable');
+  var row = table.insertRow(-1);
+  row.insertCell(0).innerHTML = fullname;
+  row.insertCell(1).innerHTML = father;
+  row.insertCell(2).innerHTML = mother;
+  row.insertCell(3).innerHTML = inter;
+  row.insertCell(4).innerHTML = tenth;
+  row.insertCell(5).innerHTML = rank;
+  row.insertCell(6).innerHTML = course;
+  row.insertCell(7).innerHTML = branch;
+
+  document.getElementById('admissionForm').reset();
+}
+</script>
+
+</body>
+</html>
